@@ -1,0 +1,8 @@
+Rules:
+This card game is a one-versus-one duel between two players.
+Each player builds a deck with one card from every class: an Assassin, a Tank, and a Support card.
+Each deck therefore contains three cards. There are five elements: Physical, Magic, Holy, Astral, and Chemical. Every element has three cards for each class.
+The goal is to defeat all three opposing cards using the abilities of the selected deck cards.
+Every card has a normal attack, a first skill, and an ultimate ability.
+The normal attack can always be used. The first skill has a card-specific cooldown before it can be used again. The ultimate ability must be charged with points.
+Points are earned by using the normal attack and first skill. Once a card has lost all of its health, it cannot be used again.
