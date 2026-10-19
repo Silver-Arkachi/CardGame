@@ -9,11 +9,13 @@ public class HobobiusMaximus extends CharacterCard {
     }
 
     @Override
-    public void normalAttack(Player player, Player opponent) {
-        dealDamage(opponent, opponent.getActiveCard());
-        System.out.println("Hobobius Maximus attacks the active enemy for " + getCurrentDamage() + " damage.");
+    public boolean normalAttack(Player player, Player opponent) {
+        if (dealDamage(opponent, opponent.getActiveCard())) {
+            System.out.println("Hobobius Maximus attacks the active enemy for " + getCurrentDamage() + " damage.");
+        }
         setCurrentUltimatePoints(getCurrentUltimatePoints() + 1);
         consumeElement(player);
+        return true;
     }
 
     @Override
@@ -22,14 +24,16 @@ public class HobobiusMaximus extends CharacterCard {
     }
 
     @Override
-    public void firstSkill(Player player, Player opponent) {
+    public boolean firstSkill(Player player, Player opponent) {
         int activeCard = opponent.getActiveCard();
         int nextCard = (activeCard + 1) % opponent.getCharacterCards().length;
-        dealDamage(opponent, activeCard, nextCard);
-        System.out.println("Hobobius Maximus attacks the active and next enemy card for " + getCurrentDamage() + " damage.");
+        if (dealDamage(opponent, activeCard, nextCard)) {
+            System.out.println("Hobobius Maximus attacks the active and next enemy card for " + getCurrentDamage() + " damage.");
+        }
         setIsFirstSkillUsed(true);
         setCurrentUltimatePoints(getCurrentUltimatePoints() + 2);
         consumeElement(player);
+        return true;
     }
 
     @Override
@@ -38,11 +42,13 @@ public class HobobiusMaximus extends CharacterCard {
     }
 
     @Override
-    public void ultimateSkill(Player player, Player opponent) {
-        dealDamage(opponent, 0, 1, 2);
-        System.out.println("Hobobius Maximus attacks all enemy cards and deals " + getCurrentDamage() + " damage.");
+    public boolean ultimateSkill(Player player, Player opponent) {
+        if (dealDamage(opponent, 0, 1, 2)) {
+            System.out.println("Hobobius Maximus attacks all enemy cards and deals " + getCurrentDamage() + " damage.");
+        }
         setCurrentUltimatePoints(0);
         consumeElement(player);
+        return true;
     }
 
     @Override
