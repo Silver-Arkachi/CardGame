@@ -3,11 +3,11 @@ package CardGame.CharacterCards;
 import CardGame.Player;
 
 public interface CharacterCardInterface {
-    void normalAttack(Player player, Player opponent);
+    boolean normalAttack(Player player, Player opponent);
 
-    void firstSkill(Player player, Player opponent);
+    boolean firstSkill(Player player, Player opponent);
 
-    void ultimateSkill(Player player, Player opponent);
+    boolean ultimateSkill(Player player, Player opponent);
 
     void characterDescription();
 

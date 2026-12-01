@@ -8,20 +8,26 @@ public class Holy extends Element {
         super(name, buffCooldown);
     }
 
-    public int strength(Player opponent) {
-        for (CharacterCard card : opponent.getCharacterCards()) {
-            if (card.getElement().name.equals("Magic") || card.getElement().name.equals("Chemical")) {
-                return 1;
-            }
+    public Holy(String name) {
+        super(name, 0);
+    }
+
+    @Override
+    public int strength(CharacterCard target) {
+        String targetElement = target.getElement().getName();
+        if (targetElement.equals("Magic") || targetElement.equals("Chemical")) {
+            return 1;
         }
         return 0;
     }
 
+    @Override
     public void passiveEffect(Player player, Player opponent) {
         CharacterCard activeCard = player.getCharacterCards()[player.getActiveCard()];
         activeCard.setShield(activeCard.getShield() + 1);
     }
 
+    @Override
     public void elementDescription() {
         System.out.println("The active Holy card gains shield.");
     }

@@ -9,12 +9,14 @@ public class BaumMensch extends CharacterCard {
     }
 
     @Override
-    public void normalAttack(Player player, Player opponent) {
-        dealDamage(opponent, opponent.getActiveCard());
+    public boolean normalAttack(Player player, Player opponent) {
         CharacterCard target = opponent.getCharacterCards()[opponent.getActiveCard()];
-        System.out.println("Tree Person attacks " + target.getName() + " and deals " + getCurrentDamage() + " damage.");
+        if (dealDamage(opponent, opponent.getActiveCard())) {
+            System.out.println("Tree Person attacks " + target.getName() + " and deals " + getCurrentDamage() + " damage.");
+        }
         setCurrentUltimatePoints(getCurrentUltimatePoints() + 1);
         consumeElement(player);
+        return true;
     }
 
     @Override
@@ -23,12 +25,13 @@ public class BaumMensch extends CharacterCard {
     }
 
     @Override
-    public void firstSkill(Player player, Player opponent) {
+    public boolean firstSkill(Player player, Player opponent) {
         setShield(getShield() + 2);
         System.out.println("Tree Person gains " + getShield() + " shield.");
         setIsFirstSkillUsed(true);
         setCurrentUltimatePoints(getCurrentUltimatePoints() + 2);
         consumeElement(player);
+        return true;
     }
 
     @Override
@@ -37,14 +40,17 @@ public class BaumMensch extends CharacterCard {
     }
 
     @Override
-    public void ultimateSkill(Player player, Player opponent) {
+    public boolean ultimateSkill(Player player, Player opponent) {
         for (CharacterCard characterCard : player.getCharacterCards()) {
-            characterCard.setShield(characterCard.getShield() + 3);
-            System.out.println(characterCard.getName() + " gains " + characterCard.getShield() + " shield.");
+            if (characterCard.getCurrentHealth() > 0) {
+                characterCard.setShield(characterCard.getShield() + 3);
+                System.out.println(characterCard.getName() + " gains " + characterCard.getShield() + " shield.");
+            }
         }
 
         setCurrentUltimatePoints(0);
         consumeElement(player);
+        return true;
     }
 
     @Override

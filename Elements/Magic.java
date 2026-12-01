@@ -8,24 +8,30 @@ public class Magic extends Element {
         super(name, buffCooldown);
     }
 
-    public int strength(Player opponent) {
-        for (CharacterCard card : opponent.getCharacterCards()) {
-            if (card.getElement().name.equals("Physical") || card.getElement().name.equals("Chemical")) {
-                return 1;
-            }
+    public Magic(String name) {
+        super(name, 0);
+    }
+
+    @Override
+    public int strength(CharacterCard target) {
+        String targetElement = target.getElement().getName();
+        if (targetElement.equals("Physical") || targetElement.equals("Chemical")) {
+            return 1;
         }
         return 0;
     }
 
+    @Override
     public void passiveEffect(Player player, Player opponent) {
         for (CharacterCard card : player.getCharacterCards()) {
             if (card.getCurrentHealth() > 0 && card.getElement().name.equals("Magic")) {
-                card.setCurrentHealth(card.getHealth() + 1);
+                card.heal(1);
             }
         }
     }
 
+    @Override
     public void elementDescription() {
-        System.out.println("Magic cards recover health.");
+        System.out.println("Magic cards recover 1 health each turn.");
     }
 }
